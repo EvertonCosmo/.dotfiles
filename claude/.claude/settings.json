@@ -56,7 +56,8 @@
     "caveman@caveman": true,
     "stripe@claude-plugins-official": true,
     "clangd-lsp@claude-plugins-official": true,
-    "mattpocock-skills@claude-plugins-official": true
+    "mattpocock-skills@claude-plugins-official": true,
+    "diagram-design@diagram-design": true
   },
   "extraKnownMarketplaces": {
     "context-mode": {
@@ -70,12 +71,21 @@
         "source": "github",
         "repo": "JuliusBrussee/caveman"
       }
+    },
+    "diagram-design": {
+      "source": {
+        "source": "github",
+        "repo": "cathrynlavery/diagram-design"
+      }
     }
   },
   "alwaysThinkingEnabled": true,
   "effortLevel": "high",
   "modelSettings": {
     "claude-opus-5": {
+      "effortLevel": "xhigh"
+    },
+    "claude-opus-5-5": {
       "effortLevel": "high"
     }
   },
@@ -85,5 +95,12 @@
   "switchModelsOnFlag": false,
   "remoteControlAtStartup": false,
   "agentPushNotifEnabled": true,
-  "skipAutoPermissionPrompt": true
+  "skipAutoPermissionPrompt": true,
+  "autoMode": {
+    "soft_deny": [
+      "$defaults",
+      "Bash(terraform destroy:*)",
+      "Bash(aws s3 rm:*)"
+    ]
+  }
 }
