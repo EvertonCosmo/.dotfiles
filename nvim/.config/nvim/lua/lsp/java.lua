@@ -7,9 +7,19 @@ function M.setup()
 	local config_path = jdtls_base .. "/config_linux"
 	local launcher_path = vim.fn.glob(jdtls_base .. "/plugins/org.eclipse.equinox.launcher_*.jar")
 
-	-- jdtls itself needs Java 21+ to run; projects can still target older runtimes below.
-	local java21 = "/usr/lib/jvm/java-21-openjdk/bin/java"
-	local java_bin = vim.fn.executable(java21) == 1 and java21 or "java"
+	-- jdtls >= 1.63 (Eclipse 2026-09 platform) needs Java 25+ to run;
+	-- projects can still target older runtimes below.
+	local java_bin = "java"
+	for _, candidate in ipairs({
+		"/usr/lib/jvm/java-25-openjdk/bin/java",
+		"/usr/lib/jvm/java-27-openjdk/bin/java",
+		"/usr/lib/jvm/java-21-openjdk/bin/java",
+	}) do
+		if vim.fn.executable(candidate) == 1 then
+			java_bin = candidate
+			break
+		end
+	end
 
 	-- Create workspace directory
 	vim.fn.mkdir(workspace_path, "p")
