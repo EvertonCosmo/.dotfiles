@@ -6,6 +6,14 @@ hl.workspace_rule({
 	no_rounding = true,
 })
 
+-- Scratchpad inset. Replaces dwindle.special_scale_factor = 0.8, which 0.57
+-- deprecated and turned into a no-op. Margins are ~0.8 on 2560x1440.
+-- Declared after w[tv1] so its gaps_out wins on a single-window scratchpad.
+hl.workspace_rule({
+	workspace = "special:magic",
+	gaps_out = { top = 72, right = 128, bottom = 72, left = 128 },
+})
+
 -- Claude usage report, opened by clicking the waybar module. Floating and
 -- centred so it reads as a panel rather than reflowing the tiled layout.
 -- Ghostty only honours --class when the value is a dotted app-id, and only

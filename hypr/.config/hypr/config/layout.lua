@@ -30,7 +30,6 @@ hl.config({
 	},
 	dwindle = {
 		preserve_split = true,
-		special_scale_factor = 0.8,
 	},
 	misc = {
 		force_default_wallpaper = -1,
@@ -42,8 +41,9 @@ hl.config({
 	},
 	render = {
 		direct_scanout = true,
-	},
-	cursor = {
-		no_hardware_cursors = true,
+		-- No auto HDR on fullscreen: DP-3 runs 8-bit, and HDR there turns on wide
+		-- gamut over 8-bit ("wide color gamut is enabled but the display is not
+		-- in 10-bit mode"). HDR video gets tonemapped to SDR instead.
+		cm_auto_hdr = 0,
 	},
 })

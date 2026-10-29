@@ -36,4 +36,18 @@ hl.env("__GL_GSYNC_ALLOWED", "1")
 hl.env("MOZ_DISABLE_RDD_SANDBOX", "1")
 
 -- Set nvidia as default render
-hl.env("AQ_DRM_DEVICES", "/dev/dri/card2:/dev/dri/card1")
+-- Stable names come from udev/99-gpu-names.rules; cardN order can change between
+-- boots. Falls back to the old cardN paths if the rule isn't installed.
+local function exists(path)
+	local f = io.open(path, "r")
+	if f then
+		f:close()
+	end
+	return f ~= nil
+end
+
+if exists("/dev/dri/nvidia-dgpu") and exists("/dev/dri/intel-igpu") then
+	hl.env("AQ_DRM_DEVICES", "/dev/dri/nvidia-dgpu:/dev/dri/intel-igpu")
+else
+	hl.env("AQ_DRM_DEVICES", "/dev/dri/card2:/dev/dri/card1")
+end
