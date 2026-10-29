@@ -196,6 +196,8 @@
     "on-scroll-down": "$HOME/.config/waybar/scripts/powerprofile.sh set power-saver"
   },
   "battery": {
+    "bat": "BAT0",
+    "adapter": "ADP0",
     "interval": 10,
     "states": {
       "warning": 30,
