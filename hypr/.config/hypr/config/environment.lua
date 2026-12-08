@@ -8,7 +8,11 @@ hl.env("XCURSOR_SIZE", "24")
 hl.env("HYPRCURSOR_SIZE", "24")
 hl.env("QT_CURSOR_SIZE", "24")
 
-hl.env("GTK_THEME", "Adwaita")
+-- GTK_THEME breaks libadwaita apps (overrides its stylesheet). Use gsettings color-scheme instead.
+-- hl.env("GTK_THEME", "Adwaita")
+
+-- GTK4 Vulkan renderer glitches on NVIDIA (broken layout, transparent windows)
+hl.env("GSK_RENDERER", "ngl")
 
 -- Input method
 -- Dead keys AULA F75

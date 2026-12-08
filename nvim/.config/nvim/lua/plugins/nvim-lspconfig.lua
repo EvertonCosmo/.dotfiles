@@ -28,6 +28,7 @@ return {
 					"terraformls",
 					"tailwindcss",
 					"pylsp",
+					"kotlin_lsp",
 				},
 				automatic_enable = { exclude = { "kotlin_lsp", "jdtls" } },
 			})

@@ -24,7 +24,7 @@ hl.config({
 			enabled = true,
 			size = 3,
 			passes = 1,
-			xray = true,
+			xray = false,
 			vibrancy = 0.1696,
 		},
 	},

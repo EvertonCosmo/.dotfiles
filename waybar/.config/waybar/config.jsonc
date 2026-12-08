@@ -182,7 +182,7 @@
     },
     "scroll-step": 5,
     "tooltip-format": "{desc}\n{volume}%",
-    "on-click": "pavucontrol",
+    "on-click": "env GSK_RENDERER=gl __EGL_VENDOR_LIBRARY_FILENAMES=/usr/share/glvnd/egl_vendor.d/50_mesa.json pavucontrol",
     "on-click-right": "wpctl set-mute @DEFAULT_AUDIO_SINK@ toggle"
   },
   "custom/powerprofile": {

@@ -27,3 +27,13 @@ hl.window_rule({
 	size = { 620, 480 },
 	center = true,
 })
+
+-- X11 menus are windows of their own, so blur fills their whole rectangle,
+-- including the transparent shadow margin (visible box around Helium's menus).
+-- Matched by xwayland, not class: X11 menus may have no class.
+hl.window_rule({
+	name = "xwayland-no-blur",
+	match = { xwayland = true },
+
+	no_blur = true,
+})
