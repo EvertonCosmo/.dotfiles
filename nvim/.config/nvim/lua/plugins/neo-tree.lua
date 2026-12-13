@@ -21,6 +21,14 @@ return {
 						hide_by_name = { "node_modules" },
 					},
 				},
+				window = {
+					mappings = {
+						["P"] = {
+							"toggle_preview",
+							config = { use_float = true, use_snacks_image = true, use_image_nvim = false },
+						},
+					},
+				},
 				follow_current_file = true,
 				use_libuv_file_watcher = true,
 				auto_expand_width = true,
@@ -49,13 +57,14 @@ return {
 			require("nvim-material-icon").setup()
 		end,
 	},
-	{
-		"skardyy/neo-img",
-		build = ":NeoImg Install",
-		config = function()
-			require("neo-img").setup({
-				backend = "kitty", -- gosth terminal works with kitty protocol -- macos
-			})
-		end,
-	},
+	-- replaced by snacks.image (see snacks.lua)
+	-- {
+	--	"skardyy/neo-img",
+	--	build = ":NeoImg Install",
+	--	config = function()
+	--		require("neo-img").setup({
+	--			backend = "kitty", -- gosth terminal works with kitty protocol -- macos
+	--		})
+	--	end,
+	--},
 }

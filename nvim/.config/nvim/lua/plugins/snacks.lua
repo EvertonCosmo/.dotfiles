@@ -8,5 +8,6 @@ return {
     statuscolumn = { enabled = true },
     scroll = { enabled = false },
     input = { enabled = true },
+    image = { enabled = true },
   },
 }

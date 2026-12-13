@@ -21,7 +21,7 @@ return {
 	},
 	{
 		"folke/twilight.nvim",
-		enabled = true,
+		enabled = false,
 		opts = {
 			enable_default = true,
 		},
